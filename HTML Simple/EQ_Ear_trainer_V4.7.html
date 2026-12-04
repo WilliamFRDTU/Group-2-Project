@@ -344,7 +344,7 @@ body.mode-adaptive .tgrid > .tmain{grid-column:2;grid-row:1 / span 2}
 /* ---------- on-screen keyboard under the EQ curve (tutorial and training) ----------
    Shows that the exercise can also be played from the keyboard. Orange outlines mark the keys that do something
    (one outline around neighbours that set the same thing). A key fills orange while it is held and doing something,
-   or while the mouse does the same thing (e.g. holding the mouse on "Your EQ" lights Q). Built by the KEYBOARD script. */
+   or while the mouse does the same thing (e.g. holding the mouse on "Your EQ" lights Space). Built by the KEYBOARD script. */
 :root{--kbd-key:#FFFFFF;--kbd-ink:#000000;--kbd-edge:rgba(0,0,0,.28);--kbd-lit:var(--guess);--kbd-lit-ink:#000000}
 @media (prefers-color-scheme:dark){:root{--kbd-key:#000000;--kbd-ink:#FFFFFF;--kbd-edge:rgba(255,255,255,.3)}}
 /* The wrapper slides the keyboard in and out (Freeplay: Show Keys). Animating the grid row from 0fr to 1fr lets the
@@ -383,7 +383,7 @@ body.mode-adaptive .keysbtn:not(.hidden) + .msg:not(:empty){margin-left:14px}
 .side .field label{font-size:.85rem}
 .side select{width:100%;padding:5px 8px}
 
-/* list rows (tasks, sounds, Your EQ / Question EQ / No EQ) */
+/* list rows (tasks, sounds, Your EQ / Question EQ) */
 .optlist{display:flex;flex-direction:column;gap:2px}
 .opt{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 8px;border-radius:var(--round-small);background:transparent;font-size:.9rem;font-weight:500;line-height:1.25}
 .opt .icon{width:18px;height:18px}
@@ -780,7 +780,6 @@ body.qh-on button:disabled,body.qh-on select:disabled,body.qh-on input:disabled{
           <div class="optlist" id="eqSeg" role="group" aria-label="Listen to" data-help-title="Listen to" data-help="">
             <button class="opt" id="mA" data-m="a"><span data-icon="your"></span><span>Your EQ</span></button>
             <button class="opt" id="mQ" data-m="q"><span data-icon="question"></span><span>Question EQ</span></button>
-            <button class="opt" id="mF" data-m="f"><span data-icon="none"></span><span>No EQ</span></button>
           </div>
           <div class="transport">
             <!-- One button: shows Play while silent and Pause while sound is playing. -->
@@ -844,7 +843,7 @@ body.qh-on button:disabled,body.qh-on select:disabled,body.qh-on input:disabled{
            Training: next to the message, so the two never overlap. -->
       <div class="bmid"><button id="keysBtn" class="btn-ic keysbtn hidden" aria-pressed="false"><span data-icon="keys"></span>Show Keys</button><span class="msg" id="msg" role="status"></span></div>
       <div class="bright">
-        <button id="againBtn" class="btn-ic hidden" data-help-title="Listen again" data-help="Play the sound again. After an answer you can compare Question EQ, Your EQ and No EQ."><span data-icon="play"></span>Listen again</button>
+        <button id="againBtn" class="btn-ic hidden" data-help-title="Listen again" data-help="Play the sound again. After an answer you can compare Question EQ and Your EQ."><span data-icon="play"></span>Listen again</button>
         <button id="goBtn" class="primary" disabled data-help-title="Submit" data-help="Lock in your answer. In training you then say how sure you are, and the answer is drawn on the curve. Key: Enter.">Submit</button>
       </div>
     </div>
@@ -979,11 +978,11 @@ const GAINS = [
 // One-line instructions for each task. Quick help shows them on the task title, and the unlock card
 // shows them the first time a task appears in training. (The pop-up pages of earlier versions are gone.)
 const INSTR = {
-  match: 'Match the hidden EQ. Switch between Question EQ, Your EQ and No EQ as often as you like.',
+  match: 'Match the hidden EQ. Switch between Question EQ and Your EQ as often as you like.',
   memory: 'Listen to the Question EQ first: it is hidden as soon as you move a control, so you match it from memory.',
-  flat: 'Cancel the hidden EQ, so Your EQ sounds the same as No EQ. To cancel a boost you need an equal cut.',
-  absolute: 'Name the setting. You can hear the Question EQ and No EQ, but not your own EQ.',
-  sandbox: 'No hidden EQ here. Move your EQ anywhere and compare Your EQ with No EQ to learn how each frequency sounds. Enter resets your EQ to 1 kHz, 0 dB.'
+  flat: 'Cancel the hidden EQ, so Your EQ sounds flat. To cancel a boost you need an equal cut.',
+  absolute: 'Name the setting. You can hear the Question EQ, but not your own EQ.',
+  sandbox: 'No hidden EQ here. Move your EQ anywhere to learn how each frequency sounds. Enter resets your EQ to 1 kHz, 0 dB.'
 };
 // What each sound is: used by Quick help on the tutorial's sound list and by the unlock card.
 const STIM_HELP = [
@@ -1352,7 +1351,7 @@ function updateCompsSingleBand() {
 function applyMon() {
   if (!ctx || !S || !S.cur) return;
   const t = ctx.currentTime, flatTask = S.cur.task === 'flat', set = (g, v) => g.gain.setTargetAtTime(v, t, 0.008);
-  set(qG, mon === 'q' ? comps.q : 0); set(fG, mon === 'f' ? 1 : 0);
+  set(qG, mon === 'q' ? comps.q : 0); set(fG, 0);   // fG (no EQ) is only used by the Settings test sound
   set(aG, mon === 'a' && !flatTask ? comps.a : 0); set(rG, mon === 'a' && flatTask ? comps.r : 0);
 }
 
@@ -1675,23 +1674,23 @@ $('plot').addEventListener('pointerdown', e => {
 $('plot').addEventListener('pointermove', e => { if (dragging && canEdit()) userAdjust(pointerToEQ(e)); });
 ['pointerup', 'pointercancel'].forEach(t => $('plot').addEventListener(t, () => { dragging = false; }));
 
-/* ================= monitors: Your EQ, Question EQ, No EQ ================= */
-// Internal keys: 'a' = Your EQ (answer), 'q' = Question EQ (hidden target), 'f' = No EQ (flat/bypass).
-const MON_NAME = {a: 'Your EQ', q: 'Question EQ', f: 'No EQ'};
+/* ================= monitors: Your EQ, Question EQ ================= */
+// Internal keys: 'a' = Your EQ (answer), 'q' = Question EQ (hidden target).
+// (V4.7 removed No EQ / bypass. The bypass audio path fG stays only for the test sound in Settings.)
+const MON_NAME = {a: 'Your EQ', q: 'Question EQ'};
 const MON_HELP = {
-  a: 'Hear the sound through your EQ: the orange dot on the curve. Key: Q (A on a French keyboard). Space cycles through the three.',
-  q: 'Hear the sound through the hidden EQ you are trying to find. Key: W (Z on a French keyboard). Space cycles through the three.',
-  f: 'Hear the original sound with no EQ at all. Key: E. Space cycles through the three.'
+  a: 'Hear the sound through your EQ: the orange dot on the curve. Space switches between Your EQ and Question EQ.',
+  q: 'Hear the sound through the hidden EQ you are trying to find. Space switches between Your EQ and Question EQ.'
 };
 // Returns the monitors that are valid for the current question.
 function allowedMons(c) {
-  if (c.sandbox) return ['a', 'f'];                 // Free EQ has no hidden EQ
-  if (c.submitted) return ['q', 'a', 'f'];          // after the answer is revealed, compare everything
+  if (c.sandbox) return ['a'];                      // Free EQ has no hidden EQ
+  if (c.submitted) return ['q', 'a'];               // after the answer is revealed, compare both
   switch (c.task) {
-    case 'match': return ['q', 'a', 'f'];
-    case 'memory': return c.locked ? ['a', 'f'] : ['q', 'a', 'f'];
-    case 'flat': return ['q', 'a', 'f'];            // Corey: Your EQ can be compared with No EQ
-    default: return ['q', 'f'];                     // absolute identification: only Question EQ and No EQ (Corey, p. 44)
+    case 'match': return ['q', 'a'];
+    case 'memory': return c.locked ? ['a'] : ['q', 'a'];
+    case 'flat': return ['q', 'a'];
+    default: return ['q'];                          // absolute identification: only Question EQ (Corey, p. 44)
   }
 }
 // Explains why a monitor is unavailable (shown as a tooltip and in Quick help).
@@ -1701,10 +1700,10 @@ function monReason(c, m) {
   if (m === 'a' && c.task === 'absolute') return 'in absolute identification you can’t hear your own EQ';
   return 'not available in this task';
 }
-// Updates the three monitor buttons (enabled, pressed, tooltip, Quick help text).
+// Updates the two monitor buttons (enabled, pressed, tooltip, Quick help text).
 function renderMonitors() {
   const c = S.cur, ok = allowedMons(c);
-  ['mA', 'mQ', 'mF'].forEach(id => {
+  ['mA', 'mQ'].forEach(id => {
     const b = $(id), m = b.dataset.m, off = !ok.includes(m);
     b.disabled = off; b.setAttribute('aria-pressed', String(mon === m));
     b.title = off ? MON_NAME[m] + ': ' + monReason(c, m) : '';
@@ -1712,7 +1711,7 @@ function renderMonitors() {
     b.dataset.help = MON_HELP[m] + (off ? ' Not available now: ' + monReason(c, m) + '.' : '');
   });
   // The group's own text covers disabled buttons too (Quick help passes through disabled buttons to the group).
-  $('eqSeg').dataset.help = `Choose what you hear. Available now: ${ok.map(m => MON_NAME[m]).join(', ')}. Keys: the first three letters of the top row, Q W E (A Z E on a French keyboard) = Your EQ, Question EQ, No EQ. Space cycles through them (skipping any that are not available).`;
+  $('eqSeg').dataset.help = `Choose what you hear. Available now: ${ok.map(m => MON_NAME[m]).join(', ')}. Key: Space switches between Your EQ and Question EQ (when both are available).`;
 }
 // Updates the spectrum toggle. The user's choice persists between monitors, but Question EQ always hides it.
 function syncSpectrumForMonitor(m) {
@@ -2529,7 +2528,7 @@ $('testBtn').addEventListener('click', async () => {
 });
 // Volume is set only in Settings (before a session); there is no volume control during exercises.
 $('vol').addEventListener('input', applyOut);
-['mQ', 'mA', 'mF'].forEach(id => $(id).addEventListener('click', () => setMon($(id).dataset.m)));
+['mQ', 'mA'].forEach(id => $(id).addEventListener('click', () => setMon($(id).dataset.m)));
 $('freqSl').addEventListener('input', e => userAdjust({fi: +e.target.value}));
 $('qSl').addEventListener('input', e => userAdjust({qi: +e.target.value}));   // Free EQ only (disabled in the tasks)
 $('gainSl').addEventListener('input', e => userAdjust({gain: S.cur.gopts[+e.target.value]}));
@@ -2596,16 +2595,12 @@ document.addEventListener('keydown', e => {
   const k = e.key.toLowerCase(), c = S.cur;
   if (k === 'p') { setPlaying(!S.playing); return; }
   if (c.pending) return;
-  // Q = Your EQ, W = Question EQ, E = No EQ (the same order as the buttons).
-  // e.code names the physical key, not the letter printed on it, so these are always the first three letter keys of
-  // the top row: Q W E on English / German keyboards, A Z E on French ones. Nothing about the keyboard is stored or sent.
-  const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);   // the number keys, also without Shift on a French keyboard
-  if (e.code === 'KeyQ') setMon('a'); else if (e.code === 'KeyW') setMon('q'); else if (e.code === 'KeyE') setMon('f');
-  else if (k === ' ') {
-    // Space cycles Your EQ -> Question EQ -> No EQ -> Your EQ ..., skipping any that are not available right now
+  const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);   // the number keys (e.code: also without Shift on a French keyboard)
+  if (k === ' ') {
+    // Space switches between Your EQ and Question EQ (only when both are available right now)
     e.preventDefault();
-    const order = ['a', 'q', 'f'], ok = allowedMons(c);
-    for (let n = 1; n <= 3; n++) { const m = order[(order.indexOf(mon) + n) % 3]; if (ok.includes(m)) { setMon(m); break; } }
+    const other = mon === 'a' ? 'q' : 'a';
+    if (allowedMons(c).includes(other)) setMon(other);
   }
   else if (digit && canEdit()) userAdjust({fi: nearestIdx(c, FREQS[+digit[1] - 1])});
   else if (e.key === 'Enter') {
@@ -2627,11 +2622,11 @@ document.addEventListener('keydown', e => {
    In Freeplay and training the keyboard is hidden until the Show Keys button under the curve is pressed (kbdSync).
 
    Orange outlines mark the keys the exercise uses. Neighbouring keys that set the same thing share one outline:
-   Q W E (what you hear), 1-9 (frequency), ↑ ↓ (gain).
+   1-9 (frequency), ↑ ↓ (gain).
 
    A key lights up only when it actually does something, and stays lit while it is held:
    - keyboard: the state of the exercise is compared just before and just after the app handles the key.
-   - mouse: Your EQ / Question EQ / No EQ = Q / W / E (only if that changes what you hear), play / pause = P,
+   - mouse: Your EQ / Question EQ = Space (only if that changes what you hear), play / pause = P,
      Submit = Enter (only while Submit is active), Quick help = Shift + ?, and dragging the dot or moving the
      Freq / Gain slider = the arrow for each direction the value actually moves.
    Each key remembers who is holding it ('k' = keyboard, 'm' = mouse), so letting go of one does not switch off the other. */
@@ -2719,10 +2714,11 @@ function kbdQuestionCode() {
   return KBD_LAYOUTS[kbdLayout].q;
 }
 // Keys the exercise uses. Neighbours that set the same thing share one outline.
-// Enter gets no outline in Free EQ (there it only resets the EQ; it still lights up when it does).
+// In Free EQ, Enter gets no outline (there it only resets the EQ; it still lights up when it does), and Space gets
+// none either (Free EQ only has Your EQ, so there is nothing to switch to).
 const kbdFree = () => !!(S && S.stage === 'tut' && S.cur && S.cur.sandbox);
-const kbdGroups = () => [['KeyQ', 'KeyW', 'KeyE'], ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9'],
-  ['ArrowUp', 'ArrowDown'], ['ArrowLeft'], ['ArrowRight'], ['Space'], ['KeyP'], ...(kbdFree() ? [] : [['Enter']]), ['Escape'], [kbdQuestionCode()]];
+const kbdGroups = () => [['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9'],
+  ['ArrowUp', 'ArrowDown'], ['ArrowLeft'], ['ArrowRight'], ...(kbdFree() ? [] : [['Space']]), ['KeyP'], ...(kbdFree() ? [] : [['Enter']]), ['Escape'], [kbdQuestionCode()]];
 let kbdBuiltFree = null;   // whether the outlines were last drawn for Free EQ
 
 const kbdKeys = {}, kbdPos = {}, kbdHeld = {};   // code -> element, code -> grid place, code -> Set of holders ('k', 'm')
@@ -2842,10 +2838,10 @@ document.addEventListener('keyup', e => {
 
 // ---- mouse (and touch): buttons with a key of their own, lit only if the click will do something ----
 const KBD_MOUSE = {
-  mA: ['KeyQ'], mQ: ['KeyW'], mF: ['KeyE'], playBtn: ['KeyP'], goBtn: ['Enter'], qhBtn: () => ['ShiftLeft', kbdQuestionCode()]
+  mA: ['Space'], mQ: ['Space'], playBtn: ['KeyP'], goBtn: ['Enter'], qhBtn: () => ['ShiftLeft', kbdQuestionCode()]
 };
 const kbdMouseDoes = {
-  mA: b => b.dataset.m !== mon, mQ: b => b.dataset.m !== mon, mF: b => b.dataset.m !== mon,   // the one already playing does nothing
+  mA: b => b.dataset.m !== mon, mQ: b => b.dataset.m !== mon,   // the one already playing does nothing
   goBtn: b => !b.classList.contains('hidden')
 };
 Object.entries(KBD_MOUSE).forEach(([id, codes]) => $(id).addEventListener('pointerdown', e => {
