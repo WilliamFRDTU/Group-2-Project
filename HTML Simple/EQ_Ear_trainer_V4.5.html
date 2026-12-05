@@ -2072,10 +2072,20 @@ function qhShow(el) {
   card.classList.remove('hidden');
   // Place the card below the element, or above it, or inside its top edge for very tall elements (the plot).
   const r = el.getBoundingClientRect(), cw = card.offsetWidth, ch = card.offsetHeight, vw = innerWidth, vh = innerHeight, gap = 10;
-  let top = r.bottom + gap;
+  let top, left;
+const plotTip = el.matches('.plotwrap');
+const rightFits = r.right + gap + cw <= vw - 8;
+const leftFits = r.left - gap - cw >= 8;
+
+if (plotTip && (rightFits || leftFits)) {
+  top = Math.max(8, Math.min(vh - ch - 8, r.top + (r.height - ch) / 2));
+  left = rightFits ? r.right + gap : r.left - cw - gap;
+} else {
+  top = r.bottom + gap;
   if (top + ch > vh - 8) top = r.top - ch - gap;
   if (top < 8) top = Math.min(r.top + gap, vh - ch - 8);
-  const left = Math.max(8, Math.min(vw - cw - 8, r.left + r.width / 2 - cw / 2));
+  left = Math.max(8, Math.min(vw - cw - 8, r.left + r.width / 2 - cw / 2));
+}
   card.style.top = Math.max(8, top) + 'px'; card.style.left = left + 'px';
 }
 function qhHide() { if (qhEl) qhEl.classList.remove('qh-target'); qhEl = null; $('qhCard').classList.add('hidden'); }
@@ -2317,7 +2327,7 @@ async function startStage(stage) {
 // The empty spacer adds a blank line before the last sentence.
 function showTutIntro(entering) {
   openModal({kicker: 'Tutorial', title: 'How it works', html:
-    '<p><b>Free EQ</b> lets you play with all the settings of an EQ.</p>' +
+    '<p>The task <b>Free EQ</b> lets you play with all the settings of an EQ.</p>' +
     '<p>In all the other tasks, a hidden EQ has been applied to the sound. You have to apply your EQ to match it.</p>' +
     '<div class="blank-line" aria-hidden="true"></div>' +
     '<p>Check out the different tasks this game offers.</p>',
