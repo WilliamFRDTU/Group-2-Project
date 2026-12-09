@@ -3332,7 +3332,7 @@ const COURSE_REGIONS = [{name: 'Mids', range: [1000, 4000]}, {name: 'Highs', ran
 const COURSE = COURSE_ITEMS.map(([src, task, gain, reg, d]) => ({src, task, gain, reg, d, nb: 1, res: 'oct', range: COURSE_REGIONS[reg].range,
   stims: src ? [1, 2, 3] : [0]}));
 // From Task_Difficulty_scores-2.xlsx: 192 questions (Mids, Highs, Lows and Full range for each sound, task and gain),
-// K = 0.3: a right answer at P 0.75 adds 0.3 x 0.25 = 0.075, so it takes 1 or 2 right answers to reach the next question (0.1 harder).
+// K = 0.15: a right answer at P 0.75 adds 0.3 x 0.25 = 0.075, so it takes 1 or 2 right answers to reach the next question (0.1 harder).
 const COURSE_SKILL0 = 1.1, COURSE_K = 0.3, COURSE_TARGET = 0.75;
 const COURSE_SKILL_TOP = COURSE[COURSE.length - 1].d + Math.log(COURSE_TARGET / (1 - COURSE_TARGET));   // P = 0.75 on the last question
 const coursePredict = (skill, i) => sig(skill - COURSE[i].d);
