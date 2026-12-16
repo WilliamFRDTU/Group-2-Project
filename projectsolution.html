@@ -160,7 +160,7 @@ first task of the adaptive training program. By moving the middle frequency of t
 right to progress and check if their answer was correct.
 
 <figure>
-    <img src="./images/task1.png" alt="First task" style="width:100%">
+    <img src="./images/task1.png" alt="First task" style="width:80%">
     <figcaption>Figure 5 - Screenshot of the first task of the adaptive training program in which the user must match a hidden Peaking EQ applied to pink noise in the middle frequencies between 1kHz and 4kHz.</figcaption>
 </figure>
 
@@ -185,15 +185,17 @@ conventional application of the elo system updates the skill rating for both par
 an Elo rating for the user, which is then used to decide the difficulty level of the next task. Strictly speaking, the Adaptive Trainer uses 
 a Rasch model with an Elo-style update rule <a href="#ref-rasch">[Casrai, 2026]</a>. But as the user still receives an Elo-rating, this paper will refer to it as Elo.
 
+<div class="figure-row">
 <figure>
-    <img src="./images/taskflow.png" alt="Task flow of third iteration" style="width:100%">
+    <img src="./images/taskflow.png" alt="Task flow of third iteration" style="width:50%">
     <figcaption>Figure 6 - Task flow and updating Elo in the adaptive training program.</figcaption>
 </figure>
 
 <figure>
-    <img src="./images/difficulty_factors.png" alt="Difficulty Factors" style="width:100%">
+    <img src="./images/difficulty_factors.png" alt="Difficulty Factors" style="width:50%">
     <figcaption>Figure 7 - Difficulty factors used to create tasks in the adaptive training program.</figcaption>
 </figure>
+</div>
 
 Players start with an Elo skill level of 1.1. A correct answer increases the rating, while an incorrect answer decreases it. Furthermore, 
 the player is awarded extra points relative to how close they were to the correct answer: Correct replies award 10 points, replies off by ±1 
@@ -207,7 +209,7 @@ consists of three options (Full mix / Drums and bass / Drum kit) that were deeme
 
 The Elo of the user is updated using the following formula:
 
-<p class="equation" id="deltaelo">
+<p class="equation" id="deltaelo" style="text-align: center">
   &Delta; Elo = 0.15 &times; (score / 10 &minus; p)
 </p>
 
@@ -217,7 +219,7 @@ the second iteration and found to be useful around this value, meaning the progr
 
 The predicted probability $p$ is calculated using the Rasch Model from the Item Response Theory field <a href="#ref-rasch">[Casrai, 2026]</a>. It calculates the probability 
 that a person with a given skill value would succeed in completing a task with a given difficulty value. The formula looks like: 
-<p class="equation" id="rasch">
+<p class="equation" id="rasch" style="text-align: center"> 
   P(&theta;) = e<sup>(&theta; &minus; b)</sup> / (1 + e<sup>(&theta; &minus; b)</sup>)
 </p>
 where &theta; is the skill value for the user and <i>b</i> is the difficulty value of the task in the program. We can then set a preferred 
@@ -228,7 +230,7 @@ Absolute Identification with real audio at &plusmn;3 dB in the full frequency sp
 
 This means that for the very first task which has difficulty score <i>b</i> = 0, when the user starts with an Elo of &theta; = 1.1, the probability 
 that they will complete this task is:
-<p class="equation">
+<p class="equation" style="text-align: center">
   P(1.1) = e<sup>(1.1 &minus; 0)</sup> / (1 + e<sup>(1.1 &minus; 0)</sup>) = 0.75
 </p>
 which matches our threshold for the optimal next task. 
