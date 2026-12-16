@@ -100,27 +100,24 @@ The results of each test was then compared between the answers for Corey's appli
 
 
 <h3>Statistical Analysis</h3>
-The test conducted is a Two One-Sided Tests (TOST) t-test, comparing Group A (control group) with Group B (Test group). 
+The test conducted is a  One-Sided Welch’s independent-samples t-test, comparing Group A (control group) with Group B (Test group), 
+investigating whether Group B exhibits a significant higher user engagement than group A.
 As there is no established Smallest Effect Size of Interest (SESOI) <a href="#ref-lakens2017">[Lakens, 2017]</a>, <a href="#ref-lakens2018">[Lakens, 2018]</a>
 for User Engagement Scale (UES) <a href="#ref-obrien2015">[O'Brien, 2015]</a>, <a href="#ref-benz2024">[Benz, 2024]</a>, for this study SESOI is defined at 0.25 scale points.  
-Therefore, the equivalence bounds for this study is set to -0.25 and +0.25 for the TOST. 
-To access the robustness of the findings, a sensitivity analysis is conducted to find alternative equivalence bounds, 
-using alternative SEOIS values of &plusmn;0.10, &plusmn;0.20, &plusmn;0.30, &plusmn;0.40, and &plusmn;0.50.
+Therefore, the equivalence bounds for this study is set to -0.25 and +0.25 for the t-test. 
 
 Let &mu;<sub>A</sub> and &mu;<sub>B</sub> represent the mean user engagement scores of Group A and Group B, respectively. 
-Using TOST procedure <a href="#ref-lakens2017">[Lakens, 2017]</a>, <a href="#ref-lakens2018">[Lakens, 2018]</a>, the hypotheses is defined as follows:
+Using Welch's t-test procedure <a href="#ref-lakens2017">[Lakens, 2017]</a>, <a href="#ref-lakens2018">[Lakens, 2018]</a>, 
+the hypotheses is defined as follows:
 
 
 
 <div class="equation" aria-label="TOST hypotheses" style="text-align: center">
-  <div>H<sub>01</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &le; &minus;0.25</div>
-  <div>H<sub>11</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &gt; &minus;0.25</div>
-  <div>H<sub>02</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &ge; +0.25</div>
-  <div>H<sub>12</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &lt; +0.25</div>
+  <div>H<sub>0</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &ge; &minus;0.25</div>
+  <div>H<sub>1</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &lt; &minus;0.25</div>
 </div>
 
-Equivalence is established if both null hypotheses (H<sub>01</sub> and H<sub>02</sub>) 
-are rejected at a significance level of &alpha; = 0.05.
+Equivalence is established if the null hypotheses (H<sub>0</sub>) is rejected at a significance level of &alpha; = 0.05.
 
 <h3>Data processing</h3>
 The scores compared is an adapted UES using 20 of 30 items excluding Reward factor <a href="#ref-benz2024">[Benz, 2024]</a>. 
@@ -132,7 +129,7 @@ As previously mentioned SESOI is defined as &delta; = &plusmn;0.25. This is conv
   (&delta; &divide; R) &times; 100 = (0.25 &divide; 4) &times; 100 = 6.25%
 </div>
 
-To determine the degrees of freedom we use Welch–Satterthwaite equation <a href="#ref-lakens2017">[Lakens, 2017]</a>:
+<!-- To determine the degrees of freedom we use Welch–Satterthwaite equation <a href="#ref-lakens2017">[Lakens, 2017]</a>:
 
 <div class="equation" aria-label="Welch-Satterthwaite degrees of freedom" style="text-align: center">
   df =
@@ -145,11 +142,21 @@ To determine the degrees of freedom we use Welch–Satterthwaite equation <a hre
       + (s<sub>B</sub><sup>2</sup>/n<sub>B</sub>)<sup>2</sup>/(n<sub>B</sub> &minus; 1)
     </span>
   </span>
-</div>
+</div> -->
 
 
 
 <h2>Results</h2>
+
+All participants met eligibility criteria, no participants fell within the exclusion region, and six participants were assigned to each group.
+In figure 3 it is possible to see the GMSI scores of the test participants 
+with the Musical Training and Perceptual Abilities on the x and y-axes respectively.
+
+<figure>
+  <img src="./images/exclusioncriteria.png" alt="Exclusion criteria" style="width:50%">
+  <figcaption>Figure 3 - Scatterplot scores of MT and PA sum scores gathered from GMSI. Each Green dot is an Eligible participant including their participant ID. Red region shows Exclusion criteria at MT > 26 and PA > 50, X axis = MT, Y axis = PA. (N=12). (GMSI = Golden-smiths Musical Sophistication Index), (PA = Perceptual Abilities), (MT = Musical Training).</figcaption>
+</figure>
+
 
 <h3>Observations</h3>
 Two participants from Control group (A), exhibited frustration stopping the product procedure after 10 items. 
@@ -161,16 +168,25 @@ Three out of six participants from Testing group (B) exhibited confusion during 
 
 <h3>Engagement results</h3>
 
-The boxplots below in figure 3 illustrate the distribution of user engagement scores across control Group A (Blue, n = 6) and test Group B (Orange, n = 6) 
+The boxplots below in figure 4 illustrate the distribution of user engagement scores across control Group A (Blue, n = 6) and test Group B (Orange, n = 6) 
 showing the total UES score, Focused Attention, Percieved Usability, and Aesthetic Appeal. 
 The boxes reprensent the interquartile range, with the horizontal orange line being the median, 
 the green triangles indicating Means, and the individual dots representing participant scores in the respective color.
 
 <figure>
       <img src="./images/Boxplots.png" alt="Boxplots" style="width:100%">
-      <figcaption>Figure 3 - Boxplots showing the distribution of User Engagement scores.</figcaption>
+      <figcaption>Figure 4 - Boxplots showing the distribution of User Engagement scores.</figcaption>
 </figure>
 
+In figure 5, we present a confidence interval plot of the observed mean differences between group A (control, n=6) and Group B (Test, n=6) 
+across overall UES, FA, PU, and Aesthetic Appeal. Blue dots represent the mean difference (Group A - Group B), with horizontal bars 
+indicating the 90 CI. The dotted black line indicates no difference. 
+The dashed green line and green shaded region is the pre-defined superiority threshold indicating significant increased engagement.
+
+<figure>
+  <img src="./images/Superiority.png" alt="Confidence intervals" style="width:50%">
+  <figcaption>Figure 5 - Confidence intervals for the difference in user engagement scores between the two groups.</figcaption>
+</figure>
 
 
 </div>
