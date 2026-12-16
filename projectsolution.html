@@ -8,7 +8,8 @@
     body{font-family:system-ui,sans-serif;margin:0;line-height:1.6;background:#f6f7fb;color:#141821}
     main{max-width:1000px;margin:auto;padding:40px 20px}.hero,.project,.about,.contact{background:white;border:1px solid #dce1e9;border-radius:16px;padding:24px;margin:16px 0}
     .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.project img{width:100%;border-radius:10px}a{color:#2563eb}
-    @media(max-width:700px){.projects{grid-template-columns:1fr}}
+    .figure-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.figure-row figure{margin:0}
+    @media(max-width:700px){.projects,.figure-row{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -70,42 +71,27 @@ with more clear functionality was therefore considered. The next iteration shoul
 
 <h3>Second iteration</h3>
 
-A second iteration with a clearer focus on the usefulness and operability of the program was then developed. 
-Basing the program on a simple ear trainer to train isomorphic mapping as described in the related work section
-, this program was implemented as a HTML file which is able to run in a browser. Using a hidden Peaking EQ filter applied to some audio, 
-the user can listen to their own Peaking EQ filter and try to tune the parameters to match the sound of the hidden EQ in a 
-sort of 'Question' and 'Response' interface. Completing the task awarded the user with points if they got it right as well as a 
-results screen showing the correct parameters for the EQ. Choosing the next task worked as a 2-up, 2-down staircase function, 
-where getting two correct answers in a row would make the program progress to the next task. In this way the user would go through 
-different audio stimuli such as pink noise, drums and a full mix after which the gain of the hidden EQ would be decreased by 
-3dB to make it more difficult. In figure 2 a flow diagram of how the next task is selected is shown which shows that the program 
-keeps the user at a specific task until they get two correct or incorrect answers in a row whereafter it progresses. 
+A second iteration focused on usability and operability. Based on an ear trainer for isomorphic mapping, it was built as a browser-based HTML program. Users matched a hidden peaking EQ by adjusting their own EQ in a question-and-response task. Correct answers earned points, and a results screen displayed the target parameters.
 
+Task progression used a 2-up, 2-down staircase: two consecutive correct or incorrect answers advanced or adjusted the task. Users trained with pink noise, drums, and a full mix; the hidden EQ gain then decreased by 3 dB to increase difficulty. Figure 2 illustrates task selection.
+
+<div class="figure-row">
 <figure>
       <img src="./images/taskflowiteration2.png" alt="Task flow" style="width:100%">
       <figcaption>Figure 2 - Task flow of the second iteration EQ training program.</figcaption>
 </figure>
 
-Apart from the actual training tasks a 'Familiarisation' feature of the program was also included to help the user understand the 
-controls of an EQ. A Peaking EQ with a center frequency of 1kHz and gain of +6dB is shown in figure 3 which is a screenshot of the 
-familiarisation interface of this iteration. 
-
 <figure>
       <img src="./images/Prototype1.png" alt="Second iteration" style="width:100%">
       <figcaption>Figure 3 - Second iteration of the project solution.</figcaption>
 </figure>
+</div>
 
-This iteration was evaluated using a SUS-test with 3 participants using a survey with a 5-point Likert scale that provided data on the overall 
-usability of this second iteration. The users found the program generally easy to use, while some of the user interface such as the colorful 
-audio spectrum was considered a visual overload among other elements of the program that made it less engaging to use. 
-Furthermore, a demonstration of the program was shown to students and teachers at a designated demo-day, where testers had similar notes on 
-issues with the interface as well as confusion in terms of the controls of the tasks. The demo-day also provided positive feedback as to the 
-usability and learning aspect of the program. 
+The program also included a Familiarisation feature explaining EQ controls. Figure 3 shows its peaking EQ set to 1 kHz and +6 dB.
 
-From these insights, it was clear that the program needed a proper tutorial to teach newcomers to audio processing the features of an EQ as 
-well as how the tasks of the training program work. Furthermore, implementing an actual adaptive progression of the tasks was essential to 
-fulfill the design requirements which should serve as the backbone of the next iteration. The visual aspect of the program, should also stay 
-ecologically valid engaging the user in the tasks while hopefully learning CLS.
+Three participants evaluated usability through a SUS survey with a five-point Likert scale. They generally found the program easy to use, but considered the colorful spectrum visually overwhelming and some task controls confusing. Students and teachers at a demo day gave similar interface feedback, alongside positive comments on usability and learning.
+
+The next iteration therefore needed a tutorial for EQ features and task instructions, genuine adaptive progression, and an engaging interface that remained ecologically valid.
 
 
 
