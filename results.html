@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Evaluation and Results</title>
+  <title>Test and Results</title>
   <style>
     body{font-family:system-ui,sans-serif;margin:0;line-height:1.6;background:#f6f7fb;color:#141821}
     main{max-width:1000px;margin:auto;padding:40px 20px}.hero,.project,.about,.contact{background:white;border:1px solid #dce1e9;border-radius:16px;padding:24px;margin:16px 0}
@@ -15,16 +15,25 @@
 <body>
 <main>
   <section class="hero">
-    <h1>Evaluation and Results</h1>
+    <h1>Test and Results</h1>
   </section>
   
 </div>
 <h2>Conducted test of the final product</h2>
 
-<h3>Target Group</h3>
+<h3>Participants</h3>
+12 participants (ages 23-31) were recruited by convenience-sampling consenting participants at Aalborg University, Copenhagen Campus.
+
 As mentioned in <a href="background.html">Related Work</a> developing technical ear training and critical listening skills 
-are difficult for people with little experience in this field. 
-Therefore it is reasonable to research ways to assess the personal music experience for the target group. 
+are difficult for people with little experience in this field. We therefore wanted to ensure that the participants of the test were within the target group of the project.
+
+Participants are tested using the Goldsmiths musical Sophistication index (Gold-MSI) as a pre-requisite requirement to continue testing procedures. 
+Requirement for entry is a Perceptual ability score < 50.20 or a Musical Training score < 26.52. 
+<!-- Due to convience sampling allocated at Aalborg university Copenhagen, there is a higher likely hood of the participants 
+collected being of higher education, lowering the reliability and validity.  -->
+These 12 test participants were then split evenly into a control group and a test group.
+
+<!-- Therefore it is reasonable to research ways to assess the personal music experience for the target group. 
 Goldsmiths musical Sophistication index (Gold-MSI) and the peer reviewed paper, 
 An index for Assessing Musical Sophistication in the General Population \cite{Mullensiefen2014}, 
 allows for quantization of musical interest and sophistication \cite{Mullensiefen2014}. 
@@ -32,13 +41,9 @@ Gold-MSI provides 6 unique and modular segmented questionnaires, including Activ
 Perceptual Abilities (PA), Musical Training (MT), Singing abilities (SA), Emotions (EM), 
 and general sophistication (GS). For assessing Critical listening skills, AE, SA, EM and GS 
 is not required and will be omitted for data gathering of target group due to the relevance of the paper. 
-This group will therefore be based on individuals with a below average musical sophistication score in perceptual abilities or musical training.
+This group will therefore be based on individuals with a below average musical sophistication score in perceptual abilities or musical training. -->
 
-
-<h3>Participants</h3>
-
-12 participants (ages 23-31) were recruited by convenience-sampling consenting participants at Aalborg University, Copenhagen Campus.
-The candidates for testing were first screened by their stated interest in the project, 
+<!-- The candidates for testing were first screened by their stated interest in the project, 
 as well as their stated degree of experience with practicing music or using audio processing. 
 The researchers wanted to ensure that the testing candidates would fit the target group. 
 Most importantly, this was done to ensure they would not exceed the target group in expertise. 
@@ -46,16 +51,13 @@ These short interviews are not recorded as they are Semi-structured interviews u
 Questions included inquiries such as "Do you have any hobbies related to music or singing?", 
 or "are you familiar with using audio equipment?". Once a consenting participant was identified, 
 they were summoned to the testing room. Test results were recorded anonymously, 
-tracked by the incrementing number of the current test, which later provided an index of all test runs. 
+tracked by the incrementing number of the current test, which later provided an index of all test runs.  -->
 
-Participants are tested using the GMSI test as a pre-requisite requirement to continue testing procedures. 
-Requirement for entry is a Perceptual ability score < 50.20 or a Musical Training score < 26.52. 
-Due to convience sampling allocated at Aalborg university Copenhagen, there is a higher likely hood of the participants 
-collected being of higher education, lowering the reliability and validity. 
-These 12 test participants were then split evenly into a control group and a test group.
+
 
 <h3>Apparatus and Setup</h3>
-The apparatus used for the test procedure was a laptop running Windows 11. 
+The apparatus used for the test procedure was a laptop running Windows 11 
+with one of two products loaded depending on if they were in the control or test group. 
 Users were provided with a mouse and a pair of closed headphones. A mouse was supplied for user comfort. 
 
 The testing premises are located at Aalborg university in Copenhagen. 
@@ -80,13 +82,70 @@ For details on the testing environment, refer to the pictures in the figures bel
 
 
 <h3>Procedure</h3>
-The test participants were assigned a number based on the order in which they were tested, which was then used to randomly assign participants to either the test group, or the control group: An even test number assigned a participant to the test group, while an odd number assigned them to the control group. This eliminated bias for either application.
+The test participants were assigned a number based on the order in which they were tested, 
+which was then used to randomly assign participants to either the test group, or the control group: 
+An odd test number assigned a participant to the test group, while an even number assigned them to the control group. 
+This eliminated bias for either application.
 
-Following this, a quick introduction was provided with a short pre-written form. Then, the participant took the GMSI test. For \textbf{Control group} participants, they would be directed to Corey's application, completing at least 10 tasks of Matching +12dB sounds using pink noise, but otherwise the test participants were free to change the parameters and use the application for however long they desired. Afterwards these participants were directed to complete an engagement survey.
+For Control group participants, they would be directed to Corey's application, 
+completing at least 10 tasks of Matching +12dB sounds using pink noise, 
+but otherwise the test participants were free to change the parameters and use the application for however long they desired. 
+Afterwards these participants were directed to complete an engagement survey.
 
-For \textbf{Test group participants} they would be directed to the third iteration of the adaptive EQ trainer. The participant was free to use the adaptive trainer software for however long they wanted. When the participants felt finished using the product, they were directed to the same engagement survey. The results of each test was compared between the answers for Corey's application and the adaptive EQ trainer. 
+For Test group participants they would be directed to the third iteration of the Adaptive EQ Trainer as described in <a href="projectsolution.html">Design and Implementation →</a>. 
+The participant was free to use the adaptive trainer software for however long they wanted. 
+When the participants felt finished using the product, they were directed to the same engagement survey. 
+The results of each test was then compared between the answers for Corey's application and the adaptive EQ trainer. 
 
 
+
+<h3>Statistical Analysis</h3>
+The test conducted is a Two One-Sided Tests (TOST) t-test, comparing Group A (control group) with Group B (Test group). 
+As there is no established Smallest Effect Size of Interest (SESOI) \cite{lakens2017equivalence,lakens2018equivalence}, 
+for User Engagement Scale (UES) \cite{OBRIEN2015413,benz2024engagement}, for this study SESOI is defined at 0.25 scale points.  
+Therefore, the equivalence bounds for this study is set to -0.25 and +0.25 for the TOST. 
+To access the robustness of the findings, a sensitivity analysis is conducted to find alternative equivalence bounds, 
+using alternative SEOIS values of &plusmn;0.10, &plusmn;0.20, &plusmn;0.30, &plusmn;0.40, and &plusmn;0.50.
+
+Let &mu;<sub>A</sub> and &mu;<sub>B</sub> represent the mean user engagement scores of Group A and Group B, respectively. 
+Using TOST procedure \cite{lakens2017equivalence,lakens2018equivalence}, the hypotheses is defined as follows:
+
+
+
+<div class="equation" aria-label="TOST hypotheses">
+  <div>H<sub>01</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &le; &minus;0.25</div>
+  <div>H<sub>11</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &gt; &minus;0.25</div>
+  <div>H<sub>02</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &ge; +0.25</div>
+  <div>H<sub>12</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &lt; +0.25</div>
+</div>
+
+Equivalence is established if both null hypotheses (H<sub>01</sub> and H<sub>02</sub>) 
+are rejected at a significance level of &alpha; = 0.05.
+
+<h3>Data processing</h3>
+The scores compared is an adapted UES using 20 of 30 items excluding Reward factor \cite{benz2024engagement}. 
+UES is a likert scale of a range of 1 - 5, providing the following range: R = 5 - 1 = 4.
+For reversed scored questions the score will be calculated as: x<sub>reversed</sub> = 6 - x.
+
+As previously mentioned SESOI is defined as &delta; = &plusmn;0.25. This is converted into percentage of the range:
+<div class="equation" aria-label="Percentage of scale range">
+  (&delta; &divide; R) &times; 100 = (0.25 &divide; 4) &times; 100 = 6.25%
+</div>
+
+To determine the degrees of freedom we use Welch–Satterthwaite equation \cite{lakens2017equivalence}:
+
+<div class="equation" aria-label="Welch-Satterthwaite degrees of freedom">
+  df =
+  <span style="display:inline-block;vertical-align:middle;text-align:center">
+    <span style="display:block;border-bottom:1px solid;padding:0 0.4em">
+      (s<sub>A</sub><sup>2</sup>/n<sub>A</sub> + s<sub>B</sub><sup>2</sup>/n<sub>B</sub>)<sup>2</sup>
+    </span>
+    <span style="display:block;padding:0 0.4em">
+      (s<sub>A</sub><sup>2</sup>/n<sub>A</sub>)<sup>2</sup>/(n<sub>A</sub> &minus; 1)
+      + (s<sub>B</sub><sup>2</sup>/n<sub>B</sub>)<sup>2</sup>/(n<sub>B</sub> &minus; 1)
+    </span>
+  </span>
+</div>
 
 
 
