@@ -31,9 +31,22 @@ Rather than training pitch and harmony, TET develops critical listening skills b
 Signal processing tools for audio can be grouped by the property of sound they alter: spectral, spatial or dynamic. <a href="#Corey">[Corey, 2016][p. 8]</a>
 This project focuses on the spectral property (how energy is distributed across frequencies). The typical tool used for this type of processing is an Equalizer (EQ). 
   
+Corey outlines the four goals of TET as:
+<ol>
+  <li>Linking auditory perceptions with the physical properties of audio signals, which he describes as <em>isomorphic mapping</em>. <a href="#Corey">[Corey, 2016, p. 6]</a></li>
+  <li>Increase awareness of subtle details, so that listeners can discriminate small changes in the physical parameters of sound. <a href="#Corey">[Corey, 2016, p. 8]</a></li>
+  <li>Increase the speed of detection. Increasing the speed with which errors are identified allows for more efficient work in audio production. <a href="#Corey">[Corey, 2016, p. 9]</a></li>
+  <li>Increase consistency. A listener who can reliably distinguish resonances at 125 Hz and 250 Hz can work with greater speed and confidence. <a href="#Corey">[Corey, 2016, pp. 10–11]</a></li>
+</ol>
+
+Additional research by Shin-ichiro Iwamiya describes that improving auditory sensitivity, i.e. critical listening, 
+requires long time of practice, as well as obtaining certain skills only by direct job experience in these fields <a href="#Iwamiya">[Iwamiya, 2003]</a>. 
+Therefore, it is reasonable to question if critical listening skills can be developed in a self-learning environment.
+
 </div>
 <h2>Related Work</h2>
-  One of the projects that seemed relevant to ours was the Sound Jobs game developed by Paulina Bielesz and Krzysztof Gawlas from the University of Silesia.
+  One of the projects that seemed relevant to ours was the Sound Jobs game developed by Paulina Bielesz and Krzysztof Gawlas from the 
+  University of Silesia.
   Below in Figure 1 is included a screenshot of the game.
 
 <figure>
@@ -41,11 +54,31 @@ This project focuses on the spectral property (how energy is distributed across 
   <figcaption>Figure 1 - Soundjobs game.</figcaption>
 </figure>
 
-  The game focuses on technical ear training by presenting a base sound to the user as well as a modified sound altered by either EQ, compression or reverb.
-  By prompting the user to recreate this modified sound using the relevant audio processing parameters, they were able to train their ears to listen for specific spectral characteristics of sounds.
-  The game also includes a narrative set in 1970s hacking culture, which proved to motivate users to keep playing the game for longer periods <a href="#BieleszGawlas">[Bielesz and Gawlas, 2026]</a>.
-  We believe this makes the project look rather polished, however it is unclear whether this translated to authentic critical listening skills useful in an actual audio processing environment.
-  Our project therefore needs to incorporate a more ecologically valid interface, and examine if this translates to actual CLS.
+The game focuses on technical ear training by presenting a base sound to the user as well as a modified sound altered by 
+either EQ, compression or reverb.
+By prompting the user to recreate this modified sound using the relevant audio processing parameters, 
+they were able to train their ears to listen for specific spectral characteristics of sounds.
+The game also includes a narrative set in 1970s hacking culture, which proved to motivate users to keep playing the game for 
+longer periods <a href="#BieleszGawlas">[Bielesz and Gawlas, 2026]</a>.
+We believe this makes the project look rather polished, however it is unclear whether this translated to authentic 
+critical listening skills useful in an actual audio processing environment.
+Our project therefore needs to incorporate a more ecologically valid interface, and examine if this translates to actual CLS.
+
+
+
+Another notable application for technical ear training is the aforementioned researcher Jason Corey's free browser based trainer that 
+accompanies his leading textbook on critical listening in audio  <a href="#corey2016">[Corey, 2016]</a>. The application offers training on all the 
+main processing types, including spectral. The user interface can be seen in figure 2 below. It offers in-depth controls via dropdown 
+menus for frequency range and resolution, numbers of bands, and gain control. 
+It also provides different types of tasks with progressive difficulty.
+The easiest tasks are 'Matching' tasks where the user is presented with a modified sound, and must adjust the parameters of the EQ to match their response to the modified sound.
+The hardest tasks are 'Absolute Identification' tasks where the user is presented with a modified sound, and must adjust the parameters of the EQ to match their response to the modified sound without ever hearing how their response sounds.
+
+
+<figure>
+  <img src="./images/coreyUI.png" alt="Corey's application UI" style="width:100%">
+  <figcaption>Figure 2 - UI of Corey's application.</figcaption>
+</figure>
 
 
 
@@ -72,6 +105,7 @@ arises how they can be combined into a coherent whole that avoids the pitfalls o
   <li id="Hamari2016challenging">Juho Hamari, David J. Shernoff, Elizabeth Rowe, Brianno Coller, Jodi Asbell-Clarke, and Teon Edwards. 2016 <cite>Challenging Games Help Students Learn: An Empirical Study on Engagement, Flow and Immersion in Game-Based Learning. Computers in Human Behavior, 54, 170-179. doi:10.1016/j.chb.2015.07.045</cite> </li>
   <li id="Streicher2016">Alexander Streicher and Jan D. Smeddinck. 2016 <cite>Personalized and Adaptive Serious Games. In Entertainment Computing and Serious Games: International GI-Dagstuhl Seminar 15283, Dagstuhl Castle, Germany, July 5-10, 2015, Revised Selected Papers (pp. 332-377). Springer International Publishing.</cite> </li>
   <li id="Kimgame">Sungyoung Kim and Jacob Cozzarin. 2023 <cite>A New Technical Ear Training Game and Its Effect on Critical Listening Skills. Applied Sciences, 13(9), 5357. doi:10.3390/app13095357</cite> </li>
+  <li id="Iwamiya">Shin-Ichiro Iwamiya. 2003 <cite>Technical Listening Training: Improvement of Sound Sensitivity for Acoustic Engineers and Sound Designers. Acoustical Science and Technology, 24(1), 27-32. doi:10.1250/ast.24.27</cite> </li>
 
 </ol>  
 
