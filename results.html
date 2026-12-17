@@ -54,7 +54,6 @@ they were summoned to the testing room. Test results were recorded anonymously,
 tracked by the incrementing number of the current test, which later provided an index of all test runs.  -->
 
 
-
 <h3>Apparatus and Setup</h3>
 The apparatus used for the test procedure was a laptop running Windows 11 
 with one of two products loaded depending on if they were in the control or test group. 
@@ -98,13 +97,16 @@ When the participants felt finished using the product, they were directed to the
 The results of each test was then compared between the answers for Corey's application and the adaptive EQ trainer. 
 
 
-
 <h3>Statistical Analysis</h3>
 The test conducted is a  One-Sided Welch’s independent-samples t-test, comparing Group A (control group) with Group B (Test group), 
 investigating whether Group B exhibits a significant higher user engagement than group A.
 As there is no established Smallest Effect Size of Interest (SESOI) <a href="#ref-lakens2017">[Lakens, 2017]</a>, <a href="#ref-lakens2018">[Lakens, 2018]</a>
 for User Engagement Scale (UES) <a href="#ref-obrien2015">[O'Brien, 2015]</a>, <a href="#ref-benz2024">[Benz, 2024]</a>, for this study SESOI is defined at 0.25 scale points.  
 Therefore, the equivalence bounds for this study is set to -0.25 and +0.25 for the t-test. 
+This is converted into percentage of the range:
+<div class="equation" aria-label="Percentage of scale range" style="text-align: center">
+  (&delta; &divide; R) &times; 100 = (0.25 &divide; 4) &times; 100 = 6.25%
+</div>
 
 Let &mu;<sub>A</sub> and &mu;<sub>B</sub> represent the mean user engagement scores of Group A and Group B, respectively. 
 Using Welch's t-test procedure <a href="#ref-lakens2017">[Lakens, 2017]</a>, <a href="#ref-lakens2018">[Lakens, 2018]</a>, 
@@ -112,7 +114,8 @@ the hypotheses is defined as follows:
 
 
 
-<div class="equation" aria-label="TOST hypotheses" style="text-align: center">
+
+<div class="equation" aria-label="eq:welch_hypotheses" style="text-align: center">
   <div>H<sub>0</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &ge; &minus;0.25</div>
   <div>H<sub>1</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &lt; &minus;0.25</div>
 </div>
@@ -124,10 +127,11 @@ The scores compared is an adapted UES using 20 of 30 items excluding Reward fact
 UES is a likert scale of a range of 1 - 5, providing the following range: R = 5 - 1 = 4.
 For reversed scored questions the score will be calculated as: x<sub>reversed</sub> = 6 - x.
 
-As previously mentioned SESOI is defined as &delta; = &plusmn;0.25. This is converted into percentage of the range:
-<div class="equation" aria-label="Percentage of scale range" style="text-align: center">
-  (&delta; &divide; R) &times; 100 = (0.25 &divide; 4) &times; 100 = 6.25%
-</div>
+The GMSI data will be plotted into a scatterplot to visualize the pre-defined exclusion region and and indicate variability and 
+test participant eligibility. During data-processing of qualitative observation data, open coding will be used as a exploratory tool. 
+To visualize average UES scores within control and test group, a box plot can help indicate variance and results such as mean, medians, 
+IQR, and outliers. Testing the hypotheses, the data collected is visualized in an effect size plot with the superiority threshold, 
+combined with a table to summarize the data. 
 
 <!-- To determine the degrees of freedom we use Welch–Satterthwaite equation <a href="#ref-lakens2017">[Lakens, 2017]</a>:
 
@@ -165,7 +169,6 @@ Four out of six participants from Control group (A) exhibited frustration or con
 Three out of six participants from Testing group (B) exhibited confusion during interaction with the Adaptive EQ Trainer. 
 
 
-
 <h3>Engagement results</h3>
 
 The boxplots below in figure 4 illustrate the distribution of user engagement scores across control Group A (Blue, n = 6) and test Group B (Orange, n = 6) 
@@ -188,6 +191,88 @@ The dashed green line and green shaded region is the pre-defined superiority thr
   <figcaption>Figure 5 - Confidence intervals for the difference in user engagement scores between the two groups.</figcaption>
 </figure>
 
+
+
+In table <a href="#tab:welch_results">Table 1</a> the results of the one-sided Welch's t-test with the aforementioned SESOI are shown. 
+Each row consists of the total UES, Focused Attention, Perceived Usability and Aesthetic Appeal scores respectively. 
+The means and standard deviations for Group A and B are shown as well as their mean differences. 
+Furthermore the standard error (SE), degrees of freedom (df) and t statistic for these groups are shown. 
+Finally the p-value and 90% confidence interval are shown, which indicates statistical significant increased engagement in 
+Aesthetic Appeal. 
+
+
+<table id = "tab:welch_results">
+  <caption>
+    Table 1 - Results of the one-sided Welch's t-test with a superiority threshold of
+    -0.25 (n<sub>A</sub> = n<sub>B</sub> = 6).
+  </caption>
+  <thead>
+    <tr>
+      <th scope="col">Measure</th>
+      <th scope="col">A (M ± SD)</th>
+      <th scope="col">B (M ± SD)</th>
+      <th scope="col">Δ̂</th>
+      <th scope="col">SE</th>
+      <th scope="col">df</th>
+      <th scope="col"><i>t</i></th>
+      <th scope="col"><i>p</i></th>
+      <th scope="col">90% CI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UES</td>
+      <td>3.067 ± 0.783</td>
+      <td>3.842 ± 0.195</td>
+      <td>-0.775</td>
+      <td>0.329</td>
+      <td>5.621</td>
+      <td>-1.595</td>
+      <td>0.083</td>
+      <td>[−1.423, −0.127]</td>
+    </tr>
+    <tr>
+      <td>FA</td>
+      <td>3.133 ± 0.703</td>
+      <td>3.783 ± 0.360</td>
+      <td>-0.650</td>
+      <td>0.323</td>
+      <td>7.453</td>
+      <td>-1.240</td>
+      <td>0.126</td>
+      <td>[−1.256, −0.044]</td>
+    </tr>
+    <tr>
+      <td>PU</td>
+      <td>3.792 ± 0.876</td>
+      <td>4.000 ± 0.481</td>
+      <td>-0.208</td>
+      <td>0.408</td>
+      <td>7.765</td>
+      <td>0.102</td>
+      <td>0.539</td>
+      <td>[−0.970, 0.553]</td>
+    </tr>
+    <tr>
+      <td>AE</td>
+      <td>2.267 ± 1.071</td>
+      <td>3.733 ± 0.547</td>
+      <td>-1.467</td>
+      <td>0.491</td>
+      <td>7.439</td>
+      <td>-2.479</td>
+      <td><strong>0.020</strong></td>
+      <td>[−2.388, −0.545]</td>
+    </tr>
+  </tbody>
+</table>
+
+As the defined hypothesis in equation <a href="#eq:welch_hypotheses">1</a>, the results from table <a href="#tab:welch_results">1</a> and 
+figure 5 supports statistical significant increase in Aesthetic Appeal. Overall UES and Focused 
+Attention has a higher mean engagement scores being within the superiority region, however 90% confidence interval exceeds 
+superiority region and p-value > &alpha;. This indicates that Overall UES, perceived usability, and Focused attention fails to 
+reject the null hypothesis. Aesthetic Appeal rejects the null hypothesis, providing support for a statistical significance that 
+Group B (test) has higher engagement than Group A (control).
 
 </div>
 <h2>References</h2>
