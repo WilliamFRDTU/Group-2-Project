@@ -160,7 +160,7 @@ first task of the adaptive training program. By moving the middle frequency of t
 right to progress and check if their answer was correct.
 
 <figure>
-    <img src="./images/task1.png" alt="First task" style="width:80%">
+    <img src="./images/task1.png" alt="First task" style="width:80%; display:block; margin:0 auto">
     <figcaption>Figure 5 - Screenshot of the first task of the adaptive training program in which the user must match a hidden Peaking EQ applied to pink noise in the middle frequencies between 1kHz and 4kHz.</figcaption>
 </figure>
 
@@ -210,12 +210,20 @@ consists of three options (Full mix / Drums and bass / Drum kit) that were deeme
 The Elo of the user is updated using the following formula:
 
 <p class="equation" id="deltaelo" style="text-align: center">
-  &Delta; Elo = 0.15 &times; (score / 10 &minus; p)
+  &Delta; Elo = 0.15 &times; (score / 10 &minus; p) + t<sub>boost</sub>
 </p>
 
-where <i>score</i> is the number of points acquired, <i>p</i> is the predicted probability of getting the question right, and the value 0.15 is an 
-arbitrary constant that keeps the progression of the game at a reasonable pace. This constant of $0.15$ was trialed through the pilot testing of 
-the second iteration and found to be useful around this value, meaning the program doesn't progress too fast or too slow.
+where <i>score</i> is the number of points acquired, <i>p</i> is the predicted probability of getting the question right, 
+<i>t</i><sub>boost</sub> is a time boost, and the value 0.15 is an arbitrary constant that keeps the progression of the game at a 
+reasonable pace. This constant of $0.15$ was trialed through the pilot testing of the second iteration and found to be useful 
+around this value, meaning the program doesn't progress too fast or too slow.
+Furthermore, the Elo of the player also increases slightly depending on how fast they answered correctly by the factor $t_{boost}$. 
+This means that players who quickly get the hang of it, get an Elo boost to make them progress faster. The algorithm works by logging 
+their time spent completing the task. If the answer is within 10 seconds a boost to their Elo is applied, with a maximum bonus of 
+$0.05$ if they answer correctly within one second. From there it decreases linearly until an Elo boost of 0 is applied if the answer 
+time is over 10 seconds, meaning the formula for this time boost looks like:
+<p class="equation" style="text-align: center"><i>t</i><sub>boost</sub> = 0.05 &times; (10s &minus; <i>t</i><sub>ans</sub>) / (10s &minus; 1s)</p>
+if the answer is within 10 seconds, otherwise the time boost will be equal to 0
 
 The predicted probability $p$ is calculated using the Rasch Model from the Item Response Theory field <a href="#ref-rasch">[Casrai, 2026]</a>. It calculates the probability 
 that a person with a given skill value would succeed in completing a task with a given difficulty value. The formula looks like: 
