@@ -25,12 +25,13 @@ as well as several design requirements to guide the design and implementation of
 
 <br>
 <b>Research Question</b>
-
+<br>
 Can an EQ learning game that combines adaptive features with an ecologically valid interface help people new 
 to audio technology stay engaged in their learning process?
 
 <br>
 <b>Design Requirements</b>
+<br>
 The following design requirements are acquired from the Related Work section in <a href="background.html">Related Work</a>. 
 We concluded that the program should: 
 
@@ -125,28 +126,30 @@ The actual adaptive trainer will then include much of the same interface, while 
 cover in more detail in the Adaptivity section below.
 
 <h4>Implementation</h4>
-The implementation of the third iteration was developed in tandem with the Claude AI to increase production speed while 
-also allowing for a wider range of features than by short-term manual coding. The program is written as a HTML file to be run in most 
-browsers, and first includes a &lt;style&gt; section written in CSS (Cascading Style Sheets) which defines how the elements look such as color, 
-spacing and layout styles like Flexbox and Grid which make sure the site looks good on different devices <a href="#ref-html">[Howard, 2025]</a>. 
-Several CSS code blocks are initialized at the start to style the individual buttons and panels of the program such as the EQ Preview at 
+The implementation of the third iteration was developed in tandem with the Claude AI to increase production speed while also allowing 
+for a wider range of features than by short-term manual coding. The program is written as a HTML file to be run in most browsers, 
+and also includes sections in CSS (Cascading Style Sheets) which defines how the elements look such as color, spacing and 
+layout<a href="#ref-html">[Howard, 2025]</a>. 
+<!-- Several CSS code blocks are initialized at the start to style the individual buttons and panels of the program such as the EQ Preview at 
 the title screen (see figure 4), the interactive buttons in the adaptive training or the pop-up screen of the 
-results of a task.
+results of a task. -->
+Furthermore, the program uses JavaScript blocks which handles the events of the program such as when a 
+button is pressed or the audio needs to play <a href="#ref-html">[Howard, 2025]</a>.
 
 <figure>
       <img src="./images/thirditeration.png" alt="Third iteration" style="width:100%">
       <figcaption>Figure 4 - Third iteration of the project solution.</figcaption>
 </figure>
 
-Then the actual HTML code is implemented in the &lt;body&gt; section of the code where the text of each individual panel and screen is 
+<!-- Then the actual HTML code is implemented in the &lt;body&gt; section of the code where the text of each individual panel and screen is 
 written and referred back to the prior CSS code. The HTML code is the backbone of the visual web-based program dividing up the 
 application into individual &lt;section&gt; blocks of which their functionality can be defined in JavaScript <a href="#ref-html">[Howard, 2025]</a>. 
 The final part of the code contains the &lt;script&gt; sections which handles the events of the program such as when a button is pressed or 
-the audio needs to play.
+the audio needs to play. -->
 
-In the aforementioned figure 4 the user is prompted with an EQ preview, where it is possible to listen to 
-the effects of an EQ by an automated sequence that runs through different frequency and gain settings. This EQ is applied to some 
-synthesized music playing in the background, so the user can already get a feeling of what an EQ does to the sound. 
+In figure 4 the title screen of the final iteration is shown. Here the user is prompted with an EQ preview, where it is possible 
+to listen to the effects of an EQ by an automated sequence that runs through different frequency and gain settings. This EQ is 
+applied to some synthesized music playing in the background, so the user can already get a feeling of what an EQ does to the sound.  
 
 The audio of the program is initialized using the JavaScript object 'AudioContext' which handles all the audio synthesis and where a 
 sampling rate of 48kHz was chosen. The digital filter which apply the Peaking EQ effects are then realized using a two-pole, 
@@ -220,17 +223,17 @@ The Elo of the user is updated using the following formula:
 
 where <i>score</i> is the number of points acquired, <i>p</i> is the predicted probability of getting the question right, 
 <i>t</i><sub>boost</sub> is a time boost, and the value 0.15 is an arbitrary constant that keeps the progression of the game at a 
-reasonable pace. This constant of $0.15$ was trialed through the pilot testing of the second iteration and found to be useful 
+reasonable pace. This constant of 0.15 was trialed through the pilot testing of the second iteration and found to be useful 
 around this value, meaning the program doesn't progress too fast or too slow.
-Furthermore, the Elo of the player also increases slightly depending on how fast they answered correctly by the factor $t_{boost}$. 
+Furthermore, the Elo of the player also increases slightly depending on how fast they answered correctly by the factor <i>t</i><sub>boost</sub>. 
 This means that players who quickly get the hang of it, get an Elo boost to make them progress faster. The algorithm works by logging 
 their time spent completing the task. If the answer is within 10 seconds a boost to their Elo is applied, with a maximum bonus of 
-$0.05$ if they answer correctly within one second. From there it decreases linearly until an Elo boost of 0 is applied if the answer 
+0.05 if they answer correctly within one second. From there it decreases linearly until an Elo boost of 0 is applied if the answer 
 time is over 10 seconds, meaning the formula for this time boost looks like:
 <p class="equation" style="text-align: center"><i>t</i><sub>boost</sub> = 0.05 &times; (10s &minus; <i>t</i><sub>ans</sub>) / (10s &minus; 1s)</p>
 if the answer is within 10 seconds, otherwise the time boost will be equal to 0
 
-The predicted probability $p$ is calculated using the Rasch Model from the Item Response Theory field <a href="#ref-rasch">[Casrai, 2026]</a>. It calculates the probability 
+The predicted probability <i>p</i> is calculated using the Rasch Model from the Item Response Theory field <a href="#ref-rasch">[Casrai, 2026]</a>. It calculates the probability 
 that a person with a given skill value would succeed in completing a task with a given difficulty value. The formula looks like: 
 <p class="equation" id="rasch" style="text-align: center"> 
   P(&theta;) = e<sup>(&theta; &minus; b)</sup> / (1 + e<sup>(&theta; &minus; b)</sup>)
@@ -248,12 +251,12 @@ that they will complete this task is:
 </p>
 which matches our threshold for the optimal next task. 
 If they successfully complete this task their Elo is then updated according to <a href="#deltaelo">the Elo update equation</a>, 
-whereas the program then needs to find the next question that would be closest to a 75\% probability of success.
+whereas the program then needs to find the next question that would be closest to a 75% probability of success.
 
 Furthermore, the Elo of the player also increases slightly depending on how fast they answered correctly. This means that players who quickly 
 get the hang of it, get a skill level boost to make them progress faster. The algorithm works by logging their time spent completing the task. 
-If the answer is within 10 seconds a boost to their Elo is applied, with a maximum bonus of $0.05$ if they answer correctly within one second. 
-From there it decreases linearly until an Elo boost of $0$ is applied if the answer time is over 10 seconds.
+If the answer is within 10 seconds a boost to their Elo is applied, with a maximum bonus of 0.05 if they answer correctly within one second. 
+From there it decreases linearly until an Elo boost of 0 is applied if the answer time is over 10 seconds.
 
 
 
