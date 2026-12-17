@@ -3487,8 +3487,17 @@ function startCourseTrial() {
 // Rasch / Elo update after an answer: result = points / 10.
 function courseRecord(c, score) {
   const cs = courseOf(P.state), st = COURSE[c.courseIdx], fs = fset(c);
+  // The score value is the number of points for this question. 10 points if exact, 5 if within 1 octave, 2 if within 2 octaves, 0 otherwise. The Rasch / Elo update uses the score / 10 as the outcome.
   const y = score / 10, p = coursePredict(cs.skill, c.courseIdx);
   cs.skill += COURSE_K * (y - p); cs.n++; cs.trials++;
+  // Speed bonus for quick responses. // Gives a speed boost if the answer is correct and the total time is between 500 ms and 10 s. 
+  // The bonus is 0.05 to the elo score at 500 ms, 0% at 10 s.
+  const speedBonus =
+  c.result.exact && Number.isFinite(c.total) && c.total < 10000 
+    ? 0.05 * (10000 - c.total) / (10000 - 1000)
+    : 0;
+
+  cs.skill += speedBonus;
   S.rows.push({
     participant_id: P.pid, stage: 'adaptive', session_number: S.sessionNo, session_id: S.sid, session_trials: S.total, trial: S.idx + 1,
     question_number: c.courseIdx + 1, question_difficulty: st.d, question_score: courseQScore(c.courseIdx),
