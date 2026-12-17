@@ -115,9 +115,10 @@ the hypotheses is defined as follows:
 
 
 
-<div class="equation" aria-label="eq:welch_hypotheses" style="text-align: center">
+<div id="eq:welch_hypotheses" class="equation" aria-label="Welch hypotheses equation" style="text-align: center">
   <div>H<sub>0</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &ge; &minus;0.25</div>
   <div>H<sub>1</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &lt; &minus;0.25</div>
+  <div><a href="#eq:welch_hypotheses">(1)</a></div>
 </div>
 
 Equivalence is established if the null hypotheses (H<sub>0</sub>) is rejected at a significance level of &alpha; = 0.05.
@@ -192,7 +193,6 @@ The dashed green line and green shaded region is the pre-defined superiority thr
 </figure>
 
 
-
 In table <a href="#tab:welch_results">Table 1</a> the results of the one-sided Welch's t-test with the aforementioned SESOI are shown. 
 Each row consists of the total UES, Focused Attention, Perceived Usability and Aesthetic Appeal scores respectively. 
 The means and standard deviations for Group A and B are shown as well as their mean differences. 
@@ -201,7 +201,7 @@ Finally the p-value and 90% confidence interval are shown, which indicates stati
 Aesthetic Appeal. 
 
 
-<table id = "tab:welch_results" style="width:100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 20px;">
+<table id = "tab:welch_results" style="width:100%; border-collapse: collapse; border: 1px solid #ddd; margin-top: 20px; text-align: center;">
   <caption>
     Table 1 - Results of the one-sided Welch's t-test with a superiority threshold of
     -0.25 (n<sub>A</sub> = n<sub>B</sub> = 6).
@@ -267,12 +267,12 @@ Aesthetic Appeal.
   </tbody>
 </table>
 
-As the defined hypothesis in equation <a href="#eq:welch_hypotheses">1</a>, the results from table <a href="#tab:welch_results">1</a> and 
-figure 5 supports statistical significant increase in Aesthetic Appeal. Overall UES and Focused 
+As the defined hypothesis in equation <a href="#eq:welch_hypotheses">1</a>, the results from Table 1 above and 
+figure 5 supports a statistical significant increase in Aesthetic Appeal. Overall UES and Focused 
 Attention has a higher mean engagement scores being within the superiority region, however 90% confidence interval exceeds 
 superiority region and p-value > &alpha;. This indicates that Overall UES, perceived usability, and Focused attention fails to 
-reject the null hypothesis. Aesthetic Appeal rejects the null hypothesis, providing support for a statistical significance that 
-Group B (test) has higher engagement than Group A (control).
+reject the null hypothesis while not proving otherwise, meaning that the true mean could be significantly different from the null hypothesis. 
+Aesthetic Appeal rejects the null hypothesis, providing support for a statistical significance that Group B (test) has higher engagement than Group A (control).
 
 </div>
 <h2>References</h2>
